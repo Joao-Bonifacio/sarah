@@ -1,0 +1,6 @@
+faster-whisper
+ollama
+kokoro
+soundfile
+sounddevice
+numpy
