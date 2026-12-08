@@ -6,6 +6,7 @@ from src.config import TUTOR_NAME, MAX_HISTORY_MESSAGES, SYSTEM_PROMPT
 from src.microphone import resolve_input_device
 from src.audio import load_stt, load_tts, record_until_enter, transcribe, speak
 from src.chat import chat
+from src.avatar import show_avatar
 
 
 def main() -> None:
@@ -14,6 +15,11 @@ def main() -> None:
         return
 
     mic = resolve_input_device()
+
+    # Show avatar
+    print("\n" + "="*50)
+    show_avatar("idle", width=30)
+    print("="*50)
 
     print("Loading models (the first run downloads them)...")
     stt = load_stt()

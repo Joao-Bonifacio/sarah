@@ -1,3 +1,5 @@
+import os
+import warnings
 import numpy as np
 import sounddevice as sd
 from faster_whisper import WhisperModel
@@ -11,13 +13,24 @@ from .config import (
     WHISPER_COMPUTE,
 )
 
+# Suppress library warnings
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'  # TensorFlow
+warnings.filterwarnings('ignore', category=UserWarning, module='torch')
+warnings.filterwarnings('ignore', category=FutureWarning, module='torch')
+
 
 def load_stt() -> WhisperModel:
     return WhisperModel(WHISPER_MODEL, device=WHISPER_DEVICE, compute_type=WHISPER_COMPUTE)
 
 
 def load_tts() -> KPipeline:
-    return KPipeline(lang_code="a")
+    # Suppress Kokoro and HuggingFace warnings
+    import warnings
+    import logging
+    logging.getLogger("huggingface_hub").setLevel(logging.ERROR)
+    with warnings.catch_warnings():
+        warnings.filterwarnings('ignore')
+        return KPipeline(lang_code="a", repo_id='hexgrad/Kokoro-82M')
 
 
 def record_until_enter(device) -> np.ndarray:

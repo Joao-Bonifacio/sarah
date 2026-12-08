@@ -1,5 +1,3 @@
-# Python dependencies for Sarah monorepo (CLI and Bot)
-
 # AI Core
 faster-whisper>=0.10.0
 ollama>=0.1.6
@@ -9,6 +7,9 @@ kokoro  # TTS (version flexible)
 sounddevice>=0.4.6
 soundfile>=0.12.1
 numpy>=1.26.0
+
+# Image Processing (for CLI avatar rendering)
+Pillow>=10.0.0
 
 # Bot API (FastAPI backend)
 fastapi>=0.109.0

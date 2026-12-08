@@ -34,7 +34,7 @@ def test_load_tts_basic(mock_kpipeline):
     result = load_tts()
     
     assert result == mock_pipeline
-    mock_kpipeline.assert_called_once_with(lang_code="a")
+    mock_kpipeline.assert_called_once_with(lang_code="a", repo_id="hexgrad/Kokoro-82M")
 
 
 @patch('src.audio.sd.InputStream')

@@ -8,14 +8,12 @@ import sys
 
 @patch('src.chat.ollama')
 @patch('src.chat._start_ollama')
-def test_chat_basic_response(mock_start, mock_ollama):
-    """Test basic chat response"""
-    # Mock ollama.chat response
+@patch('src.chat.ollama')
+def test_chat_basic_response(mock_ollama, mock_start):
     mock_ollama.chat.return_value = {
-        'message': {'content': 'Hello! How can I help you?'}
+        'message': {'content': 'Hello! How can I help?'}
     }
-    
-    # Import after mocking to avoid actual Ollama startup
+
     from src.chat import chat
     
     history = [
