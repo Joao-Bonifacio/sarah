@@ -1,0 +1,16 @@
+{
+  "workspaceRoot": ".agents",
+  "sdd": {
+    "workspaceDir": ".agents/sdd"
+  },
+  "worktrees": {
+    "baseDir": ".agents/worktrees"
+  },
+  "brainstorming": {
+    "visualCompanionDir": ".agents/visual-companion",
+    "specsDir": ".agents/docs/superpowers/specs"
+  },
+  "plans": {
+    "dir": ".agents/docs/superpowers/plans"
+  }
+}

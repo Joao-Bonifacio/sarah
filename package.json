@@ -1,0 +1,22 @@
+{
+  "name": "sarah-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm:dev:*\"",
+    "dev:web": "pnpm --filter @sarah/web dev",
+    "dev:api": "pnpm --filter @sarah/api start:dev",
+    "dev:ai": "cd apps/ai-engine && uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "pnpm --filter @sarah/shared build && pnpm --filter @sarah/ui build && pnpm --filter @sarah/config build && pnpm --filter @sarah/web build && pnpm --filter @sarah/api build",
+    "test": "pnpm -r test",
+    "test:ci": "pnpm test && pnpm test:e2e && pnpm test:ai",
+    "test:e2e": "pnpm --filter @sarah/web test:e2e",
+    "test:ai": "cd apps/ai-engine && pytest",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}
